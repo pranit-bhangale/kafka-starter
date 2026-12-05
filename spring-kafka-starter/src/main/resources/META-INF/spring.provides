@@ -1,0 +1,4 @@
+provides=spring-kafka-core,
+spring-kafka-producer,
+spring-kafka-consumer,
+spring-kafka-autoconfigure
