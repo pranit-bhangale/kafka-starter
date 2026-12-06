@@ -1,0 +1,26 @@
+package com.example.producer.model;
+
+import java.time.Instant;
+
+/**
+ * Request payload for creating and publishing an order event.
+ */
+public record CreateOrderRequest(
+        String orderId,
+        String customerName,
+        String item,
+        int quantity,
+        double price,
+        String topic,
+        Integer partition
+) {
+    public OrderEvent toEvent() {
+        return OrderEvent.builder()
+                .orderId(orderId)
+                .customerName(customerName)
+                .item(item)
+                .quantity(quantity)
+                .price(price)
+                .build();
+    }
+}

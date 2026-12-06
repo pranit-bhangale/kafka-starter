@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: consumer-service
+
+# Zero Kafka deserialization, trusted-packages, auto-offset-reset, or DLT YAML required.
+# Default bootstrap-servers points to the Docker Compose host listener (localhost:29092),
+# overridden to kafka:9092 via KAFKA_BOOTSTRAP_SERVERS when running inside Docker.
+# Only disable producer here because this service acts strictly as a consumer (DLT still works automatically).
+kafka:
+  starter:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:${KAFKA_PORT:29092}}
+    producer:
+      enabled: false
